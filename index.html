@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhruv Kumar | Cybersecurity, Digital Forensics & Backend Developer</title>
+<meta name="description" content="Dhruv Kumar is a B.Tech CSE student building secure software, forensic tools and full-stack web apps. See projects, experience and contact details.">
+<meta property="og:title" content="Dhruv Kumar | Cybersecurity & Backend Developer">
+<meta property="og:description" content="Secure software, digital forensics tools and full-stack web apps.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230f4c5c'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='%23f2c94c' font-family='monospace' font-weight='bold'>DK</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eef1f4;
+  --surface:#ffffff;
+  --ink:#14202e;
+  --muted:#4d5b6b;
+  --line:#cfd6de;
+  --teal:#0f4c5c;
+  --mark:#f2c94c;
+  --mark-ink:#14202e;
+  --link:#0b5f74;
+  --sans:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0e1620;
+    --surface:#15212e;
+    --ink:#e8edf2;
+    --muted:#9aa9b9;
+    --line:#2a3a4c;
+    --teal:#5fb3c6;
+    --link:#7cc7d9;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0e1620;--surface:#15212e;--ink:#e8edf2;--muted:#9aa9b9;--line:#2a3a4c;--teal:#5fb3c6;--link:#7cc7d9;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--mark);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{font-weight:800;text-decoration:none;color:var(--ink);letter-spacing:-.01em}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px}
+.nav ul a{color:var(--muted);text-decoration:none;font-weight:500}
+.nav ul a:hover{color:var(--ink)}
+.theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 10px;font:inherit;font-size:14px;cursor:pointer}
+@media(max-width:720px){.nav ul{display:none}}
+
+/* hero */
+.hero{padding:72px 0 64px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(44px,7vw,80px);line-height:.98;margin:0 0 20px;font-weight:800;letter-spacing:-.035em}
+.hero .lead{font-size:clamp(19px,2.2vw,23px);line-height:1.45;max-width:30em;margin:0 0 28px;color:var(--ink)}
+.hero .lead mark{background:var(--mark);color:var(--mark-ink);padding:0 .2em;border-radius:3px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none;font-size:16px;border:2px solid var(--ink)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{transform:translateY(-1px)}
+.dump{background:#0f1b27;color:#c9d6e2;border-radius:12px;padding:18px 18px 14px;font-family:var(--mono);font-size:12.5px;line-height:1.75;border:1px solid #223246;overflow:hidden}
+.dump .bar{display:flex;justify-content:space-between;color:#7f93a8;margin-bottom:10px;font-size:12px}
+.dump .row{display:grid;grid-template-columns:5ch 1fr 17ch;gap:14px;white-space:nowrap}
+.dump .off{color:#6b8097}
+.dump .hex{color:#8fb5c4;letter-spacing:.02em}
+.dump .asc{color:#f2c94c}
+.dump .done .hex{color:#c9d6e2}
+.dump .cap{margin-top:10px;color:#7f93a8;font-size:12px}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.dump .row{grid-template-columns:5ch 1fr}.dump .asc{display:none}}
+@media(max-width:480px){.dump{font-size:11px}.dump .row{gap:8px}}
+
+/* sections */
+section{padding:64px 0;border-top:1px solid var(--line)}
+.sec{display:grid;grid-template-columns:200px 1fr;gap:40px}
+.sec>h2{font-size:15px;margin:6px 0 0;font-weight:700;color:var(--muted)}
+@media(max-width:760px){.sec{grid-template-columns:1fr;gap:16px}}
+.about p{margin:0 0 16px;max-width:62ch;font-size:19px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:24px;color:var(--muted);font-size:15px}
+.facts b{color:var(--ink)}
+
+/* projects */
+.proj{padding:28px 0;border-bottom:1px solid var(--line)}
+.proj:first-child{padding-top:0}
+.proj:last-child{border-bottom:0;padding-bottom:0}
+.proj-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px}
+.proj h3{margin:0;font-size:26px;letter-spacing:-.02em;line-height:1.2}
+.proj .kind{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.proj p{margin:10px 0 14px;max-width:64ch;color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 14px;padding:0}
+.tags li{font-size:13.5px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted)}
+.proj .links a{font-weight:700;margin-right:20px}
+.proj.feature h3{font-size:32px}
+.proj.feature{border-left:5px solid var(--mark);padding-left:22px;margin-left:-27px}
+@media(max-width:760px){.proj.feature{margin-left:0}}
+
+/* timeline-ish lists */
+.item{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.item:first-child{padding-top:0}
+.item:last-child{border-bottom:0;padding-bottom:0}
+.item .when{font-family:var(--mono);font-size:13.5px;color:var(--muted);padding-top:5px}
+.item h3{margin:0 0 4px;font-size:20px;letter-spacing:-.01em}
+.item .org{color:var(--muted);margin:0 0 8px;font-size:15.5px}
+.item p{margin:0;max-width:62ch}
+@media(max-width:620px){.item{grid-template-columns:1fr;gap:4px}}
+
+.skills{display:grid;gap:22px}
+.skills h3{margin:0 0 8px;font-size:16px}
+.skills .tags{margin:0}
+
+.contact .big{font-size:clamp(26px,4.4vw,44px);line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:0 0 22px;max-width:18em}
+.contact .big a{color:var(--ink);text-decoration-color:var(--mark);text-decoration-thickness:6px;text-underline-offset:6px}
+.contact .meta{color:var(--muted);margin:0 0 24px}
+.resumes{display:flex;flex-wrap:wrap;gap:10px}
+.resumes a{font-size:15px;font-weight:700;padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);text-decoration:none;color:var(--ink)}
+.resumes a:hover{border-color:var(--ink)}
+
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:14.5px}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Dhruv Kumar</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="theme" id="themeBtn" type="button" aria-label="Switch colour theme">Theme</button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Dhruv Kumar</h1>
+        <p class="lead">B.Tech CSE student who builds <mark>secure software</mark>, digital forensics tools and full-stack web apps.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">See my projects</a>
+          <a class="btn ghost" href="mailto:Dhruv.kumar.msit@gmail.com">Email me</a>
+          <a class="btn ghost" href="https://github.com/dK1925402" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div class="dump" aria-hidden="true">
+        <div class="bar"><span>msgstore.crypt15</span><span id="dumpState">decrypting</span></div>
+        <div id="dumpRows"></div>
+        <div class="cap">Ciphertext in, readable text out.</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap sec">
+      <h2>About</h2>
+      <div class="about">
+        <p>I'm a Computer Science &amp; Engineering student at Maharaja Surajmal Institute of Technology, Delhi. I like problems where security and software meet: protecting documents, recovering evidence from encrypted backups, and building backends that hold up.</p>
+        <p>In June 2026 I interned with the Gurugram Cyber Police, where I built a research tool that decrypts WhatsApp chat backups. I also build and deploy full-stack apps and have worked on machine learning projects in computer vision and NLP.</p>
+        <div class="facts">
+          <span><b>Based in</b> New Delhi, India</span>
+          <span><b>Studying</b> B.Tech CSE, 2025–2028</span>
+          <span><b>Focus</b> Cybersecurity, forensics, backend</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap sec">
+      <h2>Projects</h2>
+      <div>
+        <article class="proj feature">
+          <div class="proj-head"><h3>SPDF: secure document format</h3><span class="kind">Security · Backend</span></div>
+          <p>A new secure file extension, <strong>.spdf</strong>, with encryption-based access control that keeps documents away from unauthorised readers. It ships with an SPDF Reader for controlled viewing and secure file handling, and backend APIs for authentication and file management.</p>
+          <ul class="tags"><li>Encryption</li><li>Access control</li><li>REST APIs</li><li>Authentication</li></ul>
+          <div class="links"><a href="https://spdf.in" target="_blank" rel="noopener">Visit spdf.in</a></div>
+        </article>
+
+        <article class="proj">
+          <div class="proj-head"><h3>WhatsApp Chat Decrypter &amp; Viewer</h3><span class="kind">Digital forensics · Python</span></div>
+          <p>A research-based forensics tool that decrypts and safely displays WhatsApp Crypt14 and Crypt15 chat backups. It automates key extraction, decryption and chat parsing, and was built during my Gurugram Cyber Police internship.</p>
+          <ul class="tags"><li>Python</li><li>Cryptography</li><li>Crypt14 / Crypt15</li><li>Parsing</li></ul>
+          <div class="links"><!-- Replace with the repo link when it is public --><a href="https://github.com/dK1925402" target="_blank" rel="noopener">View on GitHub</a></div>
+        </article>
+
+        <article class="proj">
+          <div class="proj-head"><h3>Sarvagya Nirakar Community job portal</h3><span class="kind">Full-stack · MERN</span></div>
+          <p>A deployed job portal for the Sarvagya Nirakar Community with job listings and applications, in the spirit of LinkedIn and Naukri. It includes a responsive UI, backend API integration, authentication and application management.</p>
+          <ul class="tags"><li>MongoDB</li><li>Express.js</li><li>React.js</li><li>Node.js</li></ul>
+          <div class="links"><a href="https://www.sarvagyanirakarcommunity.co.in/" target="_blank" rel="noopener">Visit live site</a></div>
+        </article>
+
+        <article class="proj">
+          <div class="proj-head"><h3>SignX: Indian Sign Language detection</h3><span class="kind">AI · Computer vision</span></div>
+          <p>A real-time system that recognises Indian Sign Language through a webcam. It extracts hand landmarks, runs a trained deep learning model and predicts gestures live.</p>
+          <ul class="tags"><li>Python</li><li>MediaPipe</li><li>TensorFlow / Keras</li><li>OpenCV</li></ul>
+          <div class="links"><a href="https://github.com/dK1925402/SignX" target="_blank" rel="noopener">View on GitHub</a></div>
+        </article>
+
+        <article class="proj">
+          <div class="proj-head"><h3>AI Movie Recommendation System</h3><span class="kind">Machine learning</span></div>
+          <p>A recommender built on the IMDb dataset that suggests movies from content similarity and user preferences.</p>
+          <ul class="tags"><li>Python</li><li>Scikit-learn</li><li>Content-based filtering</li></ul>
+        </article>
+
+        <article class="proj">
+          <div class="proj-head"><h3>Next Word Prediction System</h3><span class="kind">NLP</span></div>
+          <p>An NLP model that predicts the most probable next word in a sentence, using text preprocessing, tokenisation and sequence modelling.</p>
+          <ul class="tags"><li>Python</li><li>TensorFlow / Keras</li><li>Sequence modelling</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap sec">
+      <h2>Experience</h2>
+      <div>
+        <div class="item">
+          <div class="when">June 2026</div>
+          <div>
+            <h3>Cyber Security Intern</h3>
+            <p class="org">Gurugram Cyber Police</p>
+            <p>Designed and developed a research-based forensic tool to decrypt and view WhatsApp chat backups. Hands-on work in cybersecurity, cryptography and secure software development.</p>
+          </div>
+        </div>
+        <div class="item">
+          <div class="when">May – June 2024</div>
+          <div>
+            <h3>Full-Stack Web Development Trainee</h3>
+            <p class="org">Tech Mahindra Foundation</p>
+            <p>Trained in full-stack web development, built multiple projects and improved communication skills.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap sec">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div><h3>Security &amp; forensics</h3><ul class="tags"><li>Cybersecurity</li><li>Digital forensics</li><li>Cryptography</li><li>Secure software development</li><li>Linux</li></ul></div>
+        <div><h3>Backend &amp; web</h3><ul class="tags"><li>Node.js</li><li>Express.js</li><li>React.js</li><li>REST APIs</li><li>MongoDB</li><li>MySQL</li><li>HTML</li><li>CSS</li></ul></div>
+        <div><h3>Machine learning &amp; AI</h3><ul class="tags"><li>TensorFlow</li><li>Keras</li><li>Scikit-learn</li><li>NLP</li><li>OpenCV</li><li>MediaPipe</li></ul></div>
+        <div><h3>Languages</h3><ul class="tags"><li>Python</li><li>Java</li><li>JavaScript</li><li>C / C++</li></ul></div>
+        <div><h3>Tools</h3><ul class="tags"><li>Git &amp; GitHub</li><li>VS Code</li><li>Postman</li><li>Jupyter Notebook</li></ul></div>
+        <div><h3>Core subjects</h3><ul class="tags"><li>Data structures &amp; algorithms</li><li>OOP</li><li>DBMS</li><li>Operating systems</li><li>Computer networks</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap sec">
+      <h2>Education</h2>
+      <div>
+        <div class="item">
+          <div class="when">2025 – 2028</div>
+          <div>
+            <h3>B.Tech, Computer Science &amp; Engineering</h3>
+            <p class="org">Maharaja Surajmal Institute of Technology · Guru Gobind Singh Indraprastha University</p>
+          </div>
+        </div>
+        <div class="item">
+          <div class="when">2022 – 2025</div>
+          <div>
+            <h3>Diploma in Computer Engineering</h3>
+            <p class="org">Ambedkar DSEU Shakarpur Campus-1 · Delhi Skill and Entrepreneurship University</p>
+            <p>CGPA: 8.37</p>
+          </div>
+        </div>
+        <div class="item">
+          <div class="when">2022</div>
+          <div>
+            <h3>High School</h3>
+            <p class="org">Sarvodya Bal Vidyalaya No-2 · CBSE</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap sec">
+      <h2>Contact</h2>
+      <div>
+        <p class="big">Hiring, or want to work together? <a href="mailto:Dhruv.kumar.msit@gmail.com">Send me an email.</a></p>
+        <p class="meta">Dhruv.kumar.msit@gmail.com · <a href="https://github.com/dK1925402" target="_blank" rel="noopener">github.com/dK1925402</a></p>
+        <div class="resumes">
+          <!-- Put your PDFs in a /resume folder with these exact names -->
+          <a href="resume/Dhruv_Kumar_Cybersecurity.pdf" download>Resume: Cybersecurity</a>
+          <a href="resume/Dhruv_Kumar_Web_Backend.pdf" download>Resume: Web &amp; Backend</a>
+          <a href="resume/Dhruv_Kumar_AI_ML.pdf" download>Resume: AI / ML</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr">2026</span> Dhruv Kumar</div>
+</footer>
+
+<script>
+(function(){
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* theme toggle */
+  var root = document.documentElement, btn = document.getElementById('themeBtn');
+  try{ var saved = localStorage.getItem('theme'); if(saved) root.setAttribute('data-theme', saved); }catch(e){}
+  btn.addEventListener('click', function(){
+    var dark = getComputedStyle(root).getPropertyValue('--paper').trim() === '#0e1620';
+    var next = dark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try{ localStorage.setItem('theme', next); }catch(e){}
+  });
+
+  /* hero: ciphertext resolves into readable text */
+  var text = "Hello, I'm Dhruv. I build secure software and forensic tools.";
+  var bytes = Array.from(text).map(function(c){ return c.charCodeAt(0); });
+  var rowsEl = document.getElementById('dumpRows'), stateEl = document.getElementById('dumpState');
+  var per = 8, rows = [];
+  for(var i = 0; i < bytes.length; i += per){
+    var el = document.createElement('div'); el.className = 'row';
+    el.innerHTML = '<span class="off"></span><span class="hex"></span><span class="asc"></span>';
+    el.firstChild.textContent = ('0000' + i.toString(16)).slice(-4);
+    rowsEl.appendChild(el); rows.push(el);
+  }
+  function hex(n){ return ('0' + n.toString(16)).slice(-2); }
+  function ch(n){ return n >= 32 && n < 127 ? String.fromCharCode(n) : '.'; }
+  function draw(resolved){
+    rows.forEach(function(el, r){
+      var h = [], a = [];
+      for(var k = 0; k < per; k++){
+        var idx = r * per + k; if(idx >= bytes.length) break;
+        var b = idx < resolved ? bytes[idx] : Math.floor(Math.random() * 256);
+        h.push(hex(b)); a.push(idx < resolved ? ch(b) : ch(b < 32 || b > 126 ? 46 : b));
+      }
+      el.children[1].textContent = h.join(' ');
+      el.children[2].textContent = a.join('');
+      el.classList.toggle('done', (r + 1) * per <= resolved);
+    });
+  }
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){ draw(bytes.length); stateEl.textContent = 'decrypted'; return; }
+  var resolved = 0, tick = 0;
+  var timer = setInterval(function(){
+    tick++;
+    if(tick > 10 && resolved < bytes.length){ resolved += 2; }
+    draw(Math.min(resolved, bytes.length));
+    if(resolved >= bytes.length){ clearInterval(timer); stateEl.textContent = 'decrypted'; }
+  }, 60);
+})();
+</script>
+</body>
+</html>
